@@ -1,0 +1,26 @@
+{
+  "name": "teacher-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/programming-teacher-ladaat/teacher-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/programming-teacher-ladaat/teacher-api/issues"
+  },
+  "homepage": "https://github.com/programming-teacher-ladaat/teacher-api#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
