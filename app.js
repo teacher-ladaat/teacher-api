@@ -1,12 +1,12 @@
 import express from 'express'
 
 const app = express();
-const port = 5000;
+const port = process.env.PORT ?? 5000;
 
 app.get('/', (req, res) => {
-  res.send('Hello Teacher API!')
+    res.send('Hello Teacher API!')
 });
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+    console.log(`Example app listening on port http://localhost:${port}`)
 });
