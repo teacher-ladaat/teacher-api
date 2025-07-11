@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/programming-teacher-ladaat/teacher-api#readme",
   "dependencies": {
+    "dotenv": "^16.4.7",
     "express": "^5.1.0"
   }
 }
