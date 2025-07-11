@@ -16,7 +16,7 @@ app.use(express.json());
 app.use(express.urlencoded());
 
 app.get('/', (req, res) => {
-    res.send('Hello Teacher API!')
+    res.send('Hello Teacher API!');
 });
 
 app.use('/todos', todosRouter);
