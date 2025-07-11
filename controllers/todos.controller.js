@@ -29,7 +29,7 @@ export const addTodo = async (req, res, next) => {
         // TODO: validate with joi
         const todo = new Todo(req.body);
         await todo.save();
-        res.status(201).json(Todo);
+        res.status(201).json(todo);
     } catch (error) {
         next({ message: error.message });
     }
