@@ -9,4 +9,12 @@ export const connectDB = async () => {
         console.log('Mongo Error', error.message);
         process.exit(1);
     }
-}
+};
+
+mongoose.set('toJSON', {
+    virtuals: true,
+    transform: (doc, converted) => {
+        delete converted.__v;
+        delete converted._id;
+    }
+});
