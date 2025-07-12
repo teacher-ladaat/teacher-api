@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getTodosByUser, addTodo } from "../controllers/todos.controller.js";
+import { getTodosByUser, addTodo, updateTodo } from "../controllers/todos.controller.js";
 
 const router = Router();
 
@@ -10,7 +10,7 @@ router.get('/', getTodosByUser);
 
 router.post('/', addTodo);
 
-// router.put('/:id', updateTodo);
+router.put('/:id/completed', updateTodo);
 
 // router.delete('/:id', deleteTodo);
 

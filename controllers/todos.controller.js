@@ -35,27 +35,18 @@ export const addTodo = async (req, res, next) => {
     }
 };
 
-// update
-// export const updateTodo = async (req, res, next) => {
-//     try {
-//         const pId = req.params.id;
-//         const { _id, name, price, amount } = req.body;
+export const updateTodo = async (req, res, next) => {
+    try {
+        const pId = req.params.id;
+        const Todo = await Todo.findByIdAndUpdate(pId, {
+            $set: { completed: true },
+        }, { new: true });
 
-//         if (pId !== _id) {
-//             // 409 - conflict - חוסר הגיון בנתונים שנשלחו
-//             // return res.status(409).json({ message: 'id conflict' })
-//             return next({ status: 409, message: 'id conflict' });
-//         }
-
-//         const Todo = await Todo.findByIdAndUpdate(pId, {
-//             $set: { name, price, amount },
-//         }, { new: true });
-
-//         res.status(200).json(Todo);
-//     } catch (error) {
-//         next({ message: error.message });
-//     }
-// };
+        res.status(200).json(Todo);
+    } catch (error) {
+        next({ message: error.message });
+    }
+};
 
 // delete
 // export const deleteTodo = async (req, res, next) => {
