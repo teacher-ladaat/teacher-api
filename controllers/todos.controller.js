@@ -38,11 +38,11 @@ export const addTodo = async (req, res, next) => {
 export const updateTodo = async (req, res, next) => {
     try {
         const pId = req.params.id;
-        const Todo = await Todo.findByIdAndUpdate(pId, {
+        const todo = await Todo.findByIdAndUpdate(pId, {
             $set: { completed: true },
         }, { new: true });
 
-        res.status(200).json(Todo);
+        res.status(200).json(todo);
     } catch (error) {
         next({ message: error.message });
     }
