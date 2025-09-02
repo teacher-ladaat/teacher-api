@@ -11,7 +11,7 @@ export const getFromOtherServer = async (req, res, next) => {
         res.set('Content-Type', response.headers['content-type']); // הגדר את סוג התוכן
         res.send(response.data); // שלח את התמונה ללקוח
     } catch (error) {
-        console.log(error);
-        next({ message: 'Error fetching image' });
+        console.log(error.message);
+        next({ message: error.message });
     }
 };
