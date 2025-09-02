@@ -5,6 +5,7 @@ import cors from 'cors'
 import { connectDB } from './config/db.js';
 import todosRouter from './routes/todos.router.js';
 import githubRouter from './routes/github.router.js';
+import proxyRouter from './routes/proxy.router.js';
 import { errorHandler, notFound } from './middlewares/errorHandling.middleware.js';
 
 config();
@@ -25,6 +26,7 @@ app.get('/', (req, res) => {
 
 app.use('/todos', todosRouter);
 app.use('/github', githubRouter);
+app.use('/events', proxyRouter);
 
 app.use(notFound);
 app.use(errorHandler);
