@@ -5,8 +5,6 @@
  * @param {(error?) => void} next 
  */
 export const notFound = (req, res, next) => {
-    // כאשר שולחים פרמטר לנקסט
-    // עוברים אוטומטית למידלוואר של השגיאות
     next({ message: 'url not found!', status: 404 });
 }
 
