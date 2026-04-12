@@ -1,11 +1,20 @@
 import { model, Schema } from "mongoose";
+import Joi from "joi";
 
 const cakeSchema = new Schema({
-    name: { type: String, required: true },
-    flavor: { type: String, required: true },
-    price: { type: Number, required: true, min: 0 },
-    servings: { type: Number, required: true, min: 1 },
+    name: { type: String },
+    flavor: { type: String },
+    price: { type: Number },
+    servings: { type: Number },
     image: { type: String },
+});
+
+export const cakeValidationSchema = Joi.object({
+    name: Joi.string().trim().required(),
+    flavor: Joi.string().trim().required(),
+    price: Joi.number().required().positive(),
+    servings: Joi.number().required().min(1),
+    image: Joi.string().uri(),
 });
 
 export default model('cakes', cakeSchema);
