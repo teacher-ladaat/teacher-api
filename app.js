@@ -8,6 +8,7 @@ import cakesRouter from './routes/cakes.router.js';
 import githubRouter from './routes/github.router.js';
 import proxyRouter from './routes/proxy.router.js';
 import { errorHandler, notFound } from './middlewares/errorHandling.middleware.js';
+import morgan from 'morgan';
 
 config();
 
@@ -15,6 +16,8 @@ connectDB();
 
 const app = express();
 const port = process.env.PORT ?? 5000;
+
+app.use(morgan('dev'));
 
 app.use(cors());
 
