@@ -26,7 +26,13 @@ export const getQuizzesByUser = async (req, res, next) => {
 
 export const addQuiz = async (req, res, next) => {
     try {
-        const quiz = new Quiz(req.body);
+        const { user } = req.query;
+
+        if (!user) {
+            return next({ status: 400, message: 'you must send user query parameter' });
+        }
+        
+        const quiz = new Quiz({ ...req.body, user });
         await quiz.save();
         res.status(201).json(quiz);
     } catch (error) {
