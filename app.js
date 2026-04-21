@@ -31,7 +31,7 @@ app.get('/', (req, res) => {
     try {
         const readmeContent = fs.readFileSync('./README.md', 'utf-8');
         const htmlContent = marked(readmeContent);
-        
+
         const htmlPage = `
         <!DOCTYPE html>
         <html lang="en">
@@ -101,7 +101,7 @@ app.get('/', (req, res) => {
         </body>
         </html>
         `;
-        
+
         res.send(htmlPage);
     } catch (error) {
         res.status(500).send('<h1>Error</h1><p>Could not load README documentation</p>');

@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { getQuizzesByUser, addQuiz } from "../controllers/quizzes.controller.js";
+import { joiValidator } from "../middlewares/joi-validator.middleware.js";
+import { quizValidationSchema } from "../models/quiz.model.js";
 
 const router = Router();
 
@@ -8,7 +10,7 @@ router.get('/', getQuizzesByUser);
 
 // router.get('/:id', getQuizById);
 
-router.post('/', addQuiz);
+router.post('/', joiValidator(quizValidationSchema), addQuiz);
 
 // router.put('/:id/completed', updateQuiz);
 
