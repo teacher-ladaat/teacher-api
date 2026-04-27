@@ -7,7 +7,7 @@ const cakeSchema = new Schema({
     price: { type: Number },
     servings: { type: Number },
     image: { type: String },
-});
+}, { timestamps: true });
 
 export const cakeValidationSchema = Joi.object({
     name: Joi.string().trim().required(),

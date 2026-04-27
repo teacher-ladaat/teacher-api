@@ -6,7 +6,7 @@ const quizSchema = new Schema({
     answers: [String],
     correctAnswer: Number,
     user: String
-});
+}, { timestamps: true });
 
 export const quizValidationSchema = Joi.object({
     question: Joi.string().trim().required(),

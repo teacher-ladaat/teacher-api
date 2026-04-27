@@ -6,7 +6,7 @@ const todoSchema = new Schema({
     when: { type: Date, required: true },
     completed: { type: Boolean, default: false },
     user: { type: String, required: true }
-});
+}, { timestamps: true });
 
 // export const TodoSchemas = {
 //     add: Joi.object({
