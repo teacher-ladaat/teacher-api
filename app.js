@@ -7,6 +7,8 @@ import { marked } from 'marked'
 import { connectDB } from './config/db.js';
 import todosRouter from './routes/todos.router.js';
 import cakesRouter from './routes/cakes.router.js';
+import recipesRouter from './routes/recipes.router.js';
+import productsRouter from './routes/products.router.js';
 import quizzesRouter from './routes/quizzes.router.js';
 import githubRouter from './routes/github.router.js';
 import proxyRouter from './routes/proxy.router.js';
@@ -110,6 +112,8 @@ app.get('/', (req, res) => {
 
 app.use('/todos', todosRouter);
 app.use('/cakes', cakesRouter);
+app.use('/recipes', recipesRouter);
+app.use('/products', productsRouter);
 app.use('/quizzes', quizzesRouter);
 app.use('/github', githubRouter);
 app.use('/events', proxyRouter);
