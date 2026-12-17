@@ -7,7 +7,7 @@ function getDefaultEvent() {
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
     return {
         _id: DEFAULT_ID,
-        title: 'אירוע לדוגמה',
+        title: 'הכנת ש"ב בריאקט',
         start: `${today}T09:00:00.000Z`,
         end: `${today}T10:00:00.000Z`,
     };
