@@ -69,9 +69,15 @@ Stationery store products. Returns the same structure as dummyjson: `GET /produc
 
 ### Events API
 
-| URL                                                         | Method | Description                             | Permissions | Parameters | Optional Parameters | Body                       | Headers                    | Returns          | Status Codes           |
-| ----------------------------------------------------------- | ------ | --------------------------------------- | ----------- | ---------- | ------------------- | -------------------------- | -------------------------- | ---------------- | ---------------------- |
-| [/events/\*](https://adi-teacher-api.onrender.com/events/*) | Any    | Proxies requests to external events API | Public      | None       | None                | Depends on proxied request | Depends on proxied request | Proxied response | Depends on proxied API |
+All requests require an `x-api-key` header. Events are scoped to the value of this header.
+
+| URL                                                               | Method | Description                                | Permissions | Parameters  | Optional Parameters | Body                         | Headers          | Returns                | Status Codes                                      |
+| ----------------------------------------------------------------- | ------ | ------------------------------------------ | ----------- | ----------- | ------------------- | ---------------------------- | ---------------- | ---------------------- | ------------------------------------------------- |
+| [/events](https://adi-teacher-api.onrender.com/events)             | GET    | Retrieves the caller's events               | API key     | None        | None                | None                         | `x-api-key`      | Array of event objects | 200: Success, 401: Missing API key                |
+| [/events/:id](https://adi-teacher-api.onrender.com/events/:id)     | GET    | Retrieves an event by ID                     | API key     | id (string) | None                | None                         | `x-api-key`      | Event object           | 200: Success, 401: Missing API key, 404: Not found |
+| [/events](https://adi-teacher-api.onrender.com/events)             | POST   | Creates an event                             | API key     | None        | None                | `{ title, start, end }`      | `x-api-key`      | Created event          | 201: Created, 400: Validation error, 401: Missing API key |
+| [/events/:id](https://adi-teacher-api.onrender.com/events/:id)     | PUT    | Updates one of the caller's events            | API key     | id (string) | None                | Partial event object         | `x-api-key`      | Updated event          | 200: Success, 400: Validation error, 401: Missing API key, 403: Default event, 404: Not found |
+| [/events/:id](https://adi-teacher-api.onrender.com/events/:id)     | DELETE | Deletes one of the caller's events            | API key     | id (string) | None                | None                         | `x-api-key`      | None                   | 204: No Content, 401: Missing API key, 403: Default event, 404: Not found |
 
 ### Notes
 

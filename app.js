@@ -11,7 +11,7 @@ import recipesRouter from './routes/recipes.router.js';
 import productsRouter from './routes/products.router.js';
 import quizzesRouter from './routes/quizzes.router.js';
 import githubRouter from './routes/github.router.js';
-import proxyRouter from './routes/proxy.router.js';
+import eventsRouter from './routes/events.routes.js';
 import { errorHandler, notFound } from './middlewares/errorHandling.middleware.js';
 import morgan from 'morgan';
 
@@ -116,7 +116,7 @@ app.use('/recipes', recipesRouter);
 app.use('/products', productsRouter);
 app.use('/quizzes', quizzesRouter);
 app.use('/github', githubRouter);
-app.use('/events', proxyRouter);
+app.use('/events', eventsRouter);
 
 app.use(notFound);
 app.use(errorHandler);
