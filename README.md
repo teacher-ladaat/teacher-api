@@ -79,6 +79,14 @@ All requests require an `x-api-key` header. Events are scoped to the value of th
 | [/events/:id](https://adi-teacher-api.onrender.com/events/:id)     | PUT    | Updates one of the caller's events            | API key     | id (string) | None                | Partial event object         | `x-api-key`      | Updated event          | 200: Success, 400: Validation error, 401: Missing API key, 403: Default event, 404: Not found |
 | [/events/:id](https://adi-teacher-api.onrender.com/events/:id)     | DELETE | Deletes one of the caller's events            | API key     | id (string) | None                | None                         | `x-api-key`      | None                   | 204: No Content, 401: Missing API key, 403: Default event, 404: Not found |
 
+### Sites API
+
+Travel sites in Israel (read only). `GET /sites` returns `id`, `name` and `area`; `description` is returned only by `GET /sites/:id`.
+
+| URL | Method | Description | Permissions | Parameters | Optional Parameters | Body | Headers | Returns | Status Codes |
+| --- | ------ | ----------- | ----------- | ---------- | ------------------- | ---- | ------- | ------- | ------------ |
+| [/sites](https://adi-teacher-api.onrender.com/sites) | GET | Retrieves all sites, sorted by name | Public | None | None | None | None | Array of `{ id, name, area }` | 200: Success |
+| [/sites/:id](https://adi-teacher-api.onrender.com/sites/banias) | GET | Retrieves a specific site by ID (for example `banias`) | Public | id (string) | None | None | None | `{ id, name, area, description }` | 200: Success, 404: Site not found |
 ### Notes
 
 - All endpoints return JSON unless specified otherwise.
