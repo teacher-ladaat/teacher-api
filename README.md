@@ -81,12 +81,12 @@ All requests require an `x-api-key` header. Events are scoped to the value of th
 
 ### Sites API
 
-Travel sites in Israel (read only). `GET /sites` returns `id`, `name` and `area`; `description` is returned only by `GET /sites/:id`.
+Travel sites in Israel (read only). `GET /sites` returns an array of `{ id, name, area }`; `GET /sites/:id` returns `{ id, name, area, description, image }`, where `image` is an image URL.
 
 | URL | Method | Description | Permissions | Parameters | Optional Parameters | Body | Headers | Returns | Status Codes |
 | --- | ------ | ----------- | ----------- | ---------- | ------------------- | ---- | ------- | ------- | ------------ |
 | [/sites](https://adi-teacher-api.onrender.com/sites) | GET | Retrieves all sites, sorted by name | Public | None | None | None | None | Array of `{ id, name, area }` | 200: Success |
-| [/sites/:id](https://adi-teacher-api.onrender.com/sites/banias) | GET | Retrieves a specific site by ID (for example `banias`) | Public | id (string) | None | None | None | `{ id, name, area, description }` | 200: Success, 404: Site not found |
+| [/sites/:id](https://adi-teacher-api.onrender.com/sites/banias) | GET | Retrieves a specific site by ID (for example `banias`) | Public | id (string) | None | None | None | `{ id, name, area, description, image }` (image URL) | 200: Success, 404: Site not found |
 ### Notes
 
 - All endpoints return JSON unless specified otherwise.
