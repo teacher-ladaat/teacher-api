@@ -1,6 +1,6 @@
 import Site from '../models/site.model.js';
 
-// הרשימה מחזירה רק מזהה, שם ואזור. התיאור מגיע בבקשה לאתר בודד
+// הרשימה מחזירה רק מזהה, שם ואזור; התיאור והתמונה מוחזרים רק עבור אתר בודד
 export const getAllSites = async (req, res, next) => {
     try {
         const sites = await Site.find().select('name area').sort({ name: 1 });
