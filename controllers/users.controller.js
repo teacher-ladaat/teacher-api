@@ -14,3 +14,12 @@ export const register = async (req, res, next) => {
         next({ message: error.message });
     }
 };
+
+export const getAllUsers = async (req, res, next) => {
+    try {
+        const users = await User.find().select('name email role createdAt').sort({ createdAt: -1 });
+        res.json(users);
+    } catch (error) {
+        next({ message: error.message });
+    }
+};
