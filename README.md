@@ -12,6 +12,13 @@ https://adi-teacher-api.onrender.com/
 | ------------------------------------------ | ------ | ------------------------- | ----------- | ---------- | ------------------- | ---- | ------- | -------------------- | ------------ |
 | [/](https://adi-teacher-api.onrender.com/) | GET    | Returns a welcome message | Public      | None       | None                | None | None    | "Hello Teacher API!" | 200: Success |
 
+### Users API
+
+| URL | Method | Description | Permissions | Parameters | Optional Parameters | Body | Headers | Returns | Status Codes |
+|---|---|---|---|---|---|---|---|---|---|
+| [/users/register](https://adi-teacher-api.onrender.com/users/register) | POST | Registers a new user | Public | None | None | name (min 2), email, password (6-72) | None | id, name, email, role | 201: Created, 409: Validation error or email already exists |
+| [/users](https://adi-teacher-api.onrender.com/users) | GET | Retrieves all users, without passwords | Public | None | None | None | None | Array of users (name, email, role, createdAt) | 200: Success |
+
 ### Cakes API
 
 | URL                                                          | Method | Description                     | Permissions | Parameters  | Optional Parameters | Body                                               | Headers | Returns               | Status Codes                         |
