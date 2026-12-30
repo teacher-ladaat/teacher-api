@@ -13,6 +13,7 @@ import quizzesRouter from './routes/quizzes.router.js';
 import githubRouter from './routes/github.router.js';
 import eventsRouter from './routes/events.routes.js';
 import sitesRouter from './routes/sites.router.js';
+import usersRouter from './routes/users.router.js';
 import { errorHandler, notFound } from './middlewares/errorHandling.middleware.js';
 import morgan from 'morgan';
 
@@ -119,6 +120,7 @@ app.use('/quizzes', quizzesRouter);
 app.use('/github', githubRouter);
 app.use('/events', eventsRouter);
 app.use('/sites', sitesRouter);
+app.use('/users', usersRouter);
 
 app.use(notFound);
 app.use(errorHandler);
